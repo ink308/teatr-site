@@ -1,0 +1,40 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "members"
+    label: "Участники"
+    files:
+      - name: "members"
+        label: "Список участников"
+        file: "_data/members.json"
+        fields:
+          - label: "Участники"
+            name: "members"
+            widget: "list"
+            fields:
+              - { label: "Имя", name: "name", widget: "string" }
+              - { label: "Роль", name: "role", widget: "string" }
+              - { label: "Фото участника", name: "photo", widget: "image", required: false }
+              - { label: "Класс", name: "info1", widget: "string" }
+              - { label: "Роли", name: "info2", widget: "string" }
+              - { label: "Увлечения", name: "info3", widget: "text" }
+
+  - name: "performances"
+    label: "Афиша"
+    files:
+      - name: "performances"
+        label: "Список выступлений"
+        file: "_data/performances.json"
+        fields:
+          - label: "Выступления"
+            name: "performances"
+            widget: "list"
+            fields:
+              - { label: "Дата", name: "date", widget: "string" }
+              - { label: "Название", name: "title", widget: "string" }
+              - { label: "Место", name: "place", widget: "string" }
